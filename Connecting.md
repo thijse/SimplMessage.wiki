@@ -1,5 +1,3 @@
-# Connecting
-
 ## Socket settings
 
 When setting up a client connection you can use the default socket setting
