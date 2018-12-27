@@ -24,7 +24,7 @@ When sending objects using SimplMessage the connection will be exactly the same
 
 `var client = new SimplMessageClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp){ NoDelay = true})`
 
-So far, we looked only at the socket settings, but SimplSocket itself allows for some tunng through settings:
+So far, we looked only at the socket settings, but SimplSocket itself allows for some tuning through settings:
 
 ```
 var client = new SimplSocketClient(
