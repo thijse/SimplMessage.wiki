@@ -25,7 +25,7 @@ arrayToSend.ReturnAfterSend();
 
 ## Sending from server
 
-Sending a byte array from the server works similat to the client, with the difference that you should add the client you would like to send to:
+Sending a byte array from the server works similar to the client, with the difference that you should add the client you would like to send to:
 
 ```
 // Wait until a new client has connected
@@ -39,7 +39,7 @@ server.Send(arrayToSend, connectedClient);
 
 Sending to all clients can be done using broadcast.
 
-`server.Send(arrayToSend, connectedClient);`
+`server.Broadcast(arrayToSend);`
 
 Or, if you want you can do this manually
 
