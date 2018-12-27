@@ -53,5 +53,16 @@ foreach (var connectedClient in server.ConnectedClients)
 
 ## Replying to a message
 
-It is also possibly to send a command,
+It is also possible for a client to send a command and wait for a reply. 
 
+```
+var receivedMessage = client.SendReceive(sendMessage);
+```
+
+in conjunction the server has a reply function to answer
+
+```
+server.Reply(answerMessage, receivedMessage);
+```
+
+Note that receivedMessage on both client and server side is a pooled message and needs to be returned to the pool when you are done.
