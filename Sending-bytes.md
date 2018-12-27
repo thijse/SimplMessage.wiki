@@ -35,7 +35,6 @@ var connectedClient = server.WaitForNewClient();
 var arrayToSend = new byte[1000];
 // Send it to the new client
 server.Send(arrayToSend, connectedClient);
-
 ```
 
 Sending to all clients can be done using broadcast.
