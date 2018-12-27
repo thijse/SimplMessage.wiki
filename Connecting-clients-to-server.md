@@ -18,7 +18,7 @@ This setting will disable Nagles algorithm. This is not the best example, becaus
 
 The server socket can be set up in the same manner
 
-`var server = new SimplSocketServer(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) )`
+`var server = new SimplSocketServer(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))`
 
 When sending objects using SimplMessage the connection will be exactly the same
 
@@ -60,7 +60,7 @@ and
 
 ## IP based connection
 
-Of course, you can connect using the server IP adress
+Of course, you can connect using the server IP address
 
 `var result = client.Connect(new IPEndPoint(IPAddress.Loopback, 5000));`
 
@@ -70,7 +70,7 @@ Alternatively, if you don't want to catch exceptions, you can use
 
 ## Connection status
 
-SimplSocket and SimplMessage will both allow you to trigger events when the client connects
+SimplSockets and SimplMessage will both allow you to trigger events when the client connects
 
 ```
 client.Connected += (s, e) =>
