@@ -1,5 +1,3 @@
-# Sending bytes
-
 SimplSockets is responsible for sending packages consisting of an array of bytes. SimplSockets will not do any interpretation of these byte arrays, that is all up to the user. The library will append a message size and thread id, so the message will be processed in the correct thread and will have correct size.
 
 ## Sending a byte array
