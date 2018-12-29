@@ -4,7 +4,7 @@ SimplSockets is responsible for sending packages consisting of an array of bytes
 
 SimplSockets uses callbacks to pass received messages to the application
 
-```
+```csharp
 client.MessageReceived += (sender, argument) =>
 {
     // Get the message
@@ -14,7 +14,7 @@ client.MessageReceived += (sender, argument) =>
 This works both on client and server side. The callback passes the argument containing the received pooledMessage. Remember to return it to the pool when done.
 
 A simple echo server is made with a few lines
-```
+```csharp
 server.MessageReceived += (s, e) =>
 {
     // Get the message
