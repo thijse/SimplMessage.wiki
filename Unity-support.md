@@ -1,1 +1,23 @@
-Unity support
+SimpleSockets and SimplMessage can be used in Unity. There is .net standard/.net desktop compatible implementation as well as a UWP implementation, which means that the library can be used both for desktop applications and devices like the Microsoft Hololens.
+
+## Processing callbacks in  Update()
+Normally SimplMessage will process each received message directly on a separate thread. However, In many Unity applications you might want to act upon received data in the Unity Update() function. SimplMessage supports this use case with a special callback:
+
+```
+client.AddUpdateCallBack<ClassA>((receivedMessage) =>
+{
+    // get data from received message cast to ClassA
+    var receivedObject = receivedMessage.GetContent<ClassA>();
+});
+```
+
+All incoming messages for this callback will be queued and be processed on the main thread when the following function is called:
+
+```
+client.UpdateCallbacks();
+```
+
+Because you may need to maintain a certain framerate, you can supply a maximum time in which messages can be processed:
+```
+client.UpdateCallbacks(TimeSpan.FromMilliseconds(10));
+```
