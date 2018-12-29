@@ -6,7 +6,7 @@ SimplMessage uses the [msgpack-cli](https://github.com/msgpack/msgpack-cli) impl
 
 https://github.com/msgpack/msgpack-cli/wiki/Serialization-attributes
 
-```
+```csharp
 var objectToSend  = new ClassA() {
 	// If the target type has any members which are marked with
         // MessagePackMemberAttribute, then only those members will 
@@ -23,7 +23,7 @@ var objectToSend  = new ClassA() {
 
 Sending objects is done by passing an object and a descriptor to the send function:
 
-```
+```csharp
 // Create an object to send
 var objectToSend  = new ClassA() { VarInt = 2, VarDouble = 2.5 };
 
@@ -47,7 +47,7 @@ SimplMessage now uses the class name as descriptor. Note that this is not the fu
 
 Like SimpleSockets, Sending an object from the server works similar to sending from the client but again with the difference that you need add the client you would like to send to:
 
-```
+```csharp
 // Wait until a new client has connected
 var connectedClient = server.WaitForNewClient();
 
@@ -63,7 +63,7 @@ Sending to all clients can be done using broadcast.
 
 Or, if you want you can do this manually
 
-```
+```csharp
 foreach (var connectedClient in server.ConnectedClients)
 {
     server.Send(objectToSend, connectedClient);
@@ -74,13 +74,13 @@ foreach (var connectedClient in server.ConnectedClients)
 
 It is also possible for a client to send a command and wait for a reply.
 
-```
+```csharp
 var receivedObject = client.SendReceive<ClassA, ClassA>(objectToSend);
 ```
 
 in conjunction the server has a reply function to answer
 
-```
+```csharp
 server.AddCallBack<ClassA>((receivedMessage) =>
 {
     var receivedObject = receivedMessage.GetContent<ClassA>();
