@@ -4,7 +4,7 @@ SimplMessage is a library that facilitates sending on any type of objects. It us
 
 SimplMessage uses callbacks to pass received messages to the application
 
-```
+```csharp
 client.AddCallBack<ClassA>((receivedMessage) =>
 {
     // get data from received message cast to ClassA
@@ -15,7 +15,7 @@ This works both on client and server side. The callback passes the argument cont
 
 If you want to determine how to deal with an object yourself, you can also use the generic callback, by not providing a type. This will function as a catch-all for any message that does not have typed callback attached. 
 
-```
+```csharp
 client.AddCallBack(GenericCallback) =>
 {
     // Check for type ourselves
@@ -27,7 +27,7 @@ client.AddCallBack(GenericCallback) =>
 ```
 
 A simple echo server is made with a few lines
-```
+```csharp
 // Create a callback for received data of type classA
 server.AddCallBack<ClassA>((receivedMessage) =>
 {
