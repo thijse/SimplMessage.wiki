@@ -2,7 +2,7 @@
 
 When setting up a client connection you can use the default socket setting
 
-` var client = new SimplSocketClient();`
+`csharp var client = new SimplSocketClient();`
 
 But you can also inject your own socket creator [^Note that injecting an instantiated socket is not enough: the socket may expire, and a new one may need to made]:
 
