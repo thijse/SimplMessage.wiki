@@ -4,7 +4,7 @@ SimplSockets is responsible for sending packages consisting of an array of bytes
 
 The simplest way to send data is by sending a byte array
 
-```
+```csharp
 var arrayToSend  = new byte[1000];
 client.Send(arrayToSend);
 ```
@@ -17,7 +17,7 @@ However, if you are sending large messages with a high frequency, all these big 
 
 However, there is a problem here: when can you return the data to the pool? You won't want to release and loose the contents  while it is still in the send queue. For this, there is the option ReturnAfterSend. This will instruct the SimplSocket to return the data to the pool only after the data has been sent and it is safe to clear the contents. 
 
-```
+```csharp
 var arrayToSend = PooledMessage.Rent(1000);
 client.Send(arrayToSend);
 arrayToSend.ReturnAfterSend();
@@ -27,7 +27,7 @@ arrayToSend.ReturnAfterSend();
 
 Sending a byte array from the server works similar to the client, with the difference that you should add the client you would like to send to:
 
-```
+```csharp
 // Wait until a new client has connected
 var connectedClient = server.WaitForNewClient();
 
@@ -43,7 +43,7 @@ Sending to all clients can be done using broadcast.
 
 Or, if you want you can do this manually
 
-```
+```csharp
 foreach (var connectedClient in server.ConnectedClients)
 {
     server.Send(arrayToSend, connectedClient);
@@ -54,13 +54,13 @@ foreach (var connectedClient in server.ConnectedClients)
 
 It is also possible for a client to send a command and wait for a reply. 
 
-```
+```csharp
 var receivedMessage = client.SendReceive(sendMessage);
 ```
 
 in conjunction the server has a reply function to answer
 
-```
+```csharp
 server.Reply(answerMessage, receivedMessage);
 ```
 
