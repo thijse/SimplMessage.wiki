@@ -24,7 +24,7 @@ When sending objects using SimplMessage the connection will be exactly the same
 
 So far, we looked only at the socket settings, but SimplSocket itself allows for some tuning through settings:
 
-```
+```csharp
 var client = new SimplSocketClient(
     () => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp),
     keepAlive           :true,
@@ -70,21 +70,21 @@ Alternatively, if you don't want to catch exceptions, you can use
 
 SimplSockets and SimplMessage will both allow you to trigger events when the client connects
 
-```
+```csharp
 client.Connected += (s, e) =>
 { Console.WriteLine($"The client has connected to {e.IPEndPoint.Address}!"); };
 ```
 
 the client disconnects
 
-```
+```csharp
 client.Disconnected += (s, e) =>
 { Console.WriteLine("The client has disconnected!"); };
 ```
 
 or the clients tries to set up a connection
 
-```
+```csharp
 client.ConnectionAttempt += (s, e) =>
 { Console.WriteLine($"The client is trying to connect to {e.IPEndPoint.Address}!"); };
 
