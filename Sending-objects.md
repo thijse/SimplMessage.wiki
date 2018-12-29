@@ -8,7 +8,7 @@ https://github.com/msgpack/msgpack-cli/wiki/Serialization-attributes
 
 ```
 var objectToSend  = new ClassA() {
-		// If the target type has any members which are marked with
+	// If the target type has any members which are marked with
         // MessagePackMemberAttribute, then only those members will 
         // be serialized in opt-in manner.
         [MessagePackMember(0)]
