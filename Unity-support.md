@@ -3,7 +3,7 @@ SimpleSockets and SimplMessage can be used in Unity. There is .net standard/.net
 ## Processing callbacks in  Update()
 Normally SimplMessage will process each received message directly on a separate thread. However, In many Unity applications you might want to act upon received data in the Unity Update() function. SimplMessage supports this use case with a special callback:
 
-```
+```csharp
 client.AddUpdateCallBack<ClassA>((receivedMessage) =>
 {
     // get data from received message cast to ClassA
@@ -13,11 +13,11 @@ client.AddUpdateCallBack<ClassA>((receivedMessage) =>
 
 All incoming messages for this callback will be queued and be processed on the main thread when the following function is called:
 
-```
+```csharp
 client.UpdateCallbacks();
 ```
 
 Because you may need to maintain a certain framerate, you can supply a maximum time in which messages can be processed:
-```
+```csharp
 client.UpdateCallbacks(TimeSpan.FromMilliseconds(10));
 ```
