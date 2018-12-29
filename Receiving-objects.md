@@ -13,6 +13,19 @@ client.AddCallBack<ClassA>((receivedMessage) =>
 ```
 This works both on client and server side. The callback passes the argument containing the received pooledMessage. Remember to return it to the pool when done.
 
+If you want to determine how to deal with an object yourself, you can also use the generic callback, by not providing a type. This will function as a catch-all for any message that does not have typed callback attached. 
+
+```
+client.AddCallBack(GenericCallback) =>
+{
+    // Check for type ourselves
+    if (receivedMessage.Identifier == "ClassA")
+    {
+         var message = receivedMessage.GetContent<ClassA>();
+    }
+});
+```
+
 A simple echo server is made with a few lines
 ```
 // Create a callback for received data of type classA
