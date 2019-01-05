@@ -21,3 +21,9 @@ Because you may need to maintain a certain framerate, you can supply a maximum t
 ```csharp
 client.UpdateCallbacks(TimeSpan.FromMilliseconds(10));
 ```
+
+## Singleton support
+Because of the way the Unity scripting architecture is set up, singletons are used quite often. While one can argue if it the best way to do things, SimplSockets and SimplMessage support this by providing thread-safe singleton implementations for client and server, e.g.:
+```csharp
+_client = SimplMessageClient.Instance;
+```
