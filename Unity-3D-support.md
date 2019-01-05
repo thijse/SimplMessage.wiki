@@ -11,6 +11,7 @@ client.AddUpdateCallBack<ClassA>((receivedMessage) =>
 });
 ```
 
+
 All incoming messages for this callback will be queued and be processed on the main thread when the following function is called:
 
 ```csharp
@@ -27,3 +28,5 @@ Because of the way the Unity scripting architecture is set up, singletons are us
 ```csharp
 _client = SimplMessageClient.Instance;
 ```
+
+These features are show-cased in example ../../blob/master/Examples/Unity3D.cs
