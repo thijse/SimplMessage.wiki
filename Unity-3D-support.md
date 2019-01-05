@@ -29,4 +29,4 @@ Because of the way the Unity scripting architecture is set up, singletons are us
 _client = SimplMessageClient.Instance;
 ```
 
-These features are show-cased in example ../../blob/master/Examples/Unity3D.cs
+These features are show-cased in [this example](../../blob/master/Examples/Unity3D.cs)
