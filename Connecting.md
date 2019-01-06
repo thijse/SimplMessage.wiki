@@ -102,3 +102,7 @@ Sometimes you may want to wait for a connection. This can be done synchronously 
 or it can be done asynchronously
 
 `await client.WaitForConnectionAsync();`
+
+## Example
+
+These features are shown in more detail in [this example](../blob/master/Examples/ConnectionClientServer.cs)
