@@ -29,3 +29,7 @@ you can also include a timeout (in ms) after which the function will stop waitin
 ```csharp
 var receivedObject = await _client.SendReceiveAsync<ClassA, ClassA>(objectToSend,1000);
 ```
+
+## Example
+
+These features are shown in more detail in [this example](../blob/master/Examples/AsyncMessage.cs)
