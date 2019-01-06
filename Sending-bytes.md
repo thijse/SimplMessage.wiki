@@ -65,3 +65,7 @@ server.Reply(answerMessage, receivedMessage);
 ```
 
 Note that receivedMessage on both client and server side is a pooled message and needs to be returned to the pool when you are done.
+
+## Example
+
+These features are shown in more detail in [this example](../blob/master/Examples/ServerSendBytes.cs) and [this example](../blob/master/Examples/ClientSendBytes.cs)
