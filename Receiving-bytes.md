@@ -34,4 +34,4 @@ server.MessageReceived += (s, e) =>
 
 ## Example
 
-These features are shown in more detail in [this example](../blob/master/Examples/ServerSendBytes.cs)
+These features are shown in more detail in [this example](../blob/master/Examples/ServerSendBytes.cs) and [this example](../blob/master/Examples/ClientSendBytes.cs)
