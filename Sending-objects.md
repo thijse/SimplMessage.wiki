@@ -90,3 +90,7 @@ server.AddCallBack<ClassA>((receivedMessage) =>
     Console.WriteLine($"Server replied to message");
 });
 ```
+
+## Example
+
+These features are shown in more detail in [this example](../blob/master/Examples/ClientSendMessage.cs) and [this example](../blob/master/Examples/ServerSendMessage.cs)
