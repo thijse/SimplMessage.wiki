@@ -8,4 +8,4 @@ An introduction can be found in the [ReadMe](..)
 * [Sending objects using SimplMessage](Sending-objects) 
 * [Receiving objects using SimplMessage](Receiving-objects) 
 * [Using SimplMessage & SimplSockets in Unity](Unity-3D-support) 
-
+* [Asynchronous usage with async and await](Asynchronous-usage-with-async-and-await) 
