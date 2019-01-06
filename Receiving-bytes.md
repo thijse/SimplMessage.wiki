@@ -31,3 +31,7 @@ server.MessageReceived += (s, e) =>
     receivedMessage.ReturnAfterSend();
 };
 ```
+
+## Example
+
+These features are shown in more detail in [this example](../blob/master/Examples/ServerSendBytes.cs)
