@@ -1,6 +1,6 @@
 # Welcome to the SimplMessage & SimplSockets wiki
 
-An introduction can be found in the [ReadMe](../..)
+An introduction can be found in the [ReadMe](..)
 
 * [Connecting clients to server](../../wiki/Connecting) 
 * [Sending raw bytes using SimplSockets](../../wiki/Sending-bytes) 
