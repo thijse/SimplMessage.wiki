@@ -2,25 +2,35 @@
 
 When setting up a client connection you can use the default socket setting
 
-`var client = new SimplSocketClient();`
+```csharp
+ var client = new SimplSocketClient();
+```
 
 But you can also inject your own socket creator [^Note that injecting an instantiated socket is not enough: the socket may expire, and a new one may need to made]:
 
-`var client = new SimplSocketClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp));`
+```csharp
+ var client = new SimplSocketClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp));
+```
 
 Note that this library is not designed to work with UDP, but you are free to try what works for you. You can also change socket properties that are not part of the constructor:
 
-`var client = new SimplSocketClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp){NoDelay = true});`
+```csharp
+var client = new SimplSocketClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp){NoDelay = true});
+```
 
 This setting will disable Nagles algorithm. This is not the best example, because the library will disable it anyway, unless specificied differently in the constructor (see below)
 
 The server socket can be set up in the same manner
 
-`var server = new SimplSocketServer(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))`
+```csharp
+ var server = new SimplSocketServer(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
+```
 
 When sending objects using SimplMessage the connection will be exactly the same
 
-`var client = new SimplMessageClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp){ NoDelay = true})`
+```csharp
+ var client = new SimplMessageClient(() => new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp){ NoDelay = true})
+```
 
 So far, we looked only at the socket settings, but SimplSocket itself allows for some tuning through settings:
 
@@ -45,26 +55,37 @@ This allows you to change some important values
 
 The simplest way to connect a client to server, is by auto discovery
 
-`client.AutoConnect();`
+```csharp
+ client.AutoConnect();
+```
 
 Of course, the server needs an IP adress and port
-`server.Listen(new IPEndPoint(IPAddress.Loopback, 5000));`
+```csharp
+ server.Listen(new IPEndPoint(IPAddress.Loopback, 5000));
+```
 
-The example above assumes that the server we want to connect to has the default name. If you want to use another name because, for example you are running multiple server, you can set another name
+The example above assumes that the server we want to connect to has the default name. If you want to use another name because, for example you are running multiple server, you can set another name.
 
-`client.AutoConnect("ServerName");`
+```csharp
+ client.AutoConnect("ServerName");`
 and
-`server.Listen(new IPEndPoint(IPAddress.Loopback, 5000),"ServerName");`
+```csharp
+ server.Listen(new IPEndPoint(IPAddress.Loopback, 5000),"ServerName");
+```
 
 ## IP based connection
 
 Of course, you can connect using the server IP address
 
-`var result = client.Connect(new IPEndPoint(IPAddress.Loopback, 5000));`
+```csharp
+ var result = client.Connect(new IPEndPoint(IPAddress.Loopback, 5000));
+```
 
 Alternatively, if you don't want to catch exceptions, you can use
 
-`var result = client.SafeConnect(new IPEndPoint(IPAddress.Loopback, 5000));`
+```csharp
+ var result = client.SafeConnect(new IPEndPoint(IPAddress.Loopback, 5000));
+```
 
 ## Connection status
 
@@ -87,21 +108,26 @@ or the clients tries to set up a connection
 ```csharp
 client.ConnectionAttempt += (s, e) =>
 { Console.WriteLine($"The client is trying to connect to {e.IPEndPoint.Address}!"); };
-
 ```
 ## Check connection
 
 Rather than using the events it can be easier to check if the client is connected
 
-`bool isConnected = client.IsConnected()`
+```csharp
+ bool isConnected = client.IsConnected()
+```
 
 Sometimes you may want to wait for a connection. This can be done synchronously (except for in UWP)
 
-`client.WaitForConnection();`
+```csharp
+ client.WaitForConnection();
+```
 
 or it can be done asynchronously
 
-`await client.WaitForConnectionAsync();`
+```csharp
+ await client.WaitForConnectionAsync();
+```
 
 ## Example
 
