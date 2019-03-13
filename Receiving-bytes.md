@@ -25,7 +25,6 @@ server.MessageReceived += (s, e) =>
     server.Reply(receivedMessage, receivedMessage);
     Console.WriteLine($"Server replied to message");
 
-
     // We cannot not dispose the received message directly, since it may still need to be send
     // Instead we use the ReturnAfterSend, which will return the message to the pool after sending
     receivedMessage.ReturnAfterSend();
